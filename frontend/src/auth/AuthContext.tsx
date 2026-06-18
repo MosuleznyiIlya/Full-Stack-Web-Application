@@ -33,18 +33,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAuthenticated: Boolean(user && tokenStore.getAccess()),
       isAdmin: user?.role === "admin",
       login: async (email, password) => {
-        const response = await api.post<AuthPayload>("/auth/login", { email, password });
+        const response = await api.post<AuthPayload>("/auth/login/", { email, password });
         persistAuth(response.data);
       },
       register: async (email, password, password2) => {
-        const response = await api.post<AuthPayload>("/auth/register", { email, password, password2 });
+        const response = await api.post<AuthPayload>("/auth/register/", { email, password, password2 });
         persistAuth(response.data);
       },
       logout: async () => {
         const refresh = tokenStore.getRefresh();
         try {
           if (refresh) {
-            await api.post("/auth/logout", { refresh });
+            await api.post("/auth/logout/", { refresh });
           }
         } finally {
           tokenStore.clear();

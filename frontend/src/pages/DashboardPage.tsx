@@ -18,7 +18,7 @@ export default function DashboardPage() {
       setLoading(true);
       setError("");
       try {
-        const response = await api.get<Task[]>("/tasks", {
+        const response = await api.get<Task[]>("/tasks/", {
           params: {
             status: status || undefined,
             priority: priority || undefined,

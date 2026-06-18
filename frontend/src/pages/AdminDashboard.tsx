@@ -15,8 +15,8 @@ export default function AdminDashboard() {
     setError("");
     try {
       const [usersResponse, statsResponse] = await Promise.all([
-        api.get<User[]>("/admin/users"),
-        api.get<AdminStats>("/admin/stats")
+        api.get<User[]>("/admin/users/"),
+        api.get<AdminStats>("/admin/stats/")
       ]);
       setUsers(usersResponse.data);
       setStats(statsResponse.data);
@@ -37,7 +37,7 @@ export default function AdminDashboard() {
     }
 
     try {
-      await api.delete(`/admin/users/${id}`);
+      await api.delete(`/admin/users/${id}/`);
       await load();
     } catch (err) {
       setError(getErrorMessage(err));

@@ -51,7 +51,7 @@ api.interceptors.response.use(
     originalRequest._retry = true;
 
     refreshPromise ??= api
-      .post<{ access: string; refresh?: string }>("/auth/refresh", { refresh })
+      .post<{ access: string; refresh?: string }>("/auth/refresh/", { refresh })
       .then((response) => {
         const nextRefresh = response.data.refresh ?? refresh;
         tokenStore.set(response.data.access, nextRefresh);

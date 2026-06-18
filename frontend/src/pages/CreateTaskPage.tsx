@@ -14,7 +14,7 @@ export default function CreateTaskPage() {
     setError("");
     setSubmitting(true);
     try {
-      const response = await api.post<Task>("/tasks", {
+      const response = await api.post<Task>("/tasks/", {
         ...values,
         due_date: values.due_date || null
       });

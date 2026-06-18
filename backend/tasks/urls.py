@@ -8,6 +8,6 @@ task_detail = TaskViewSet.as_view(
 )
 
 urlpatterns = [
-    path("tasks", task_list, name="task-list"),
-    path("tasks/<int:pk>", task_detail, name="task-detail"),
+    path("tasks/", task_list, name="task-list"),
+    path("tasks/<int:pk>/", task_detail, name="task-detail"),
 ]

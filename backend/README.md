@@ -26,12 +26,12 @@ python manage_sqlite.py runserver 127.0.0.1:8000
 
 ## API
 
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- `POST /api/auth/refresh`
-- `POST /api/auth/logout`
-- `GET|POST /api/tasks`
-- `GET|PUT|DELETE /api/tasks/{id}`
-- `GET /api/admin/users`
-- `DELETE /api/admin/users/{id}`
-- `GET /api/admin/stats`
+- `POST /api/auth/register/`
+- `POST /api/auth/login/`
+- `POST /api/auth/refresh/`
+- `POST /api/auth/logout/`
+- `GET|POST /api/tasks/`
+- `GET|PUT|DELETE /api/tasks/{id}/`
+- `GET /api/admin/users/`
+- `DELETE /api/admin/users/{id}/`
+- `GET /api/admin/stats/`

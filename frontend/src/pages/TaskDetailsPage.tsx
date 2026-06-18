@@ -19,7 +19,7 @@ export default function TaskDetailsPage() {
       setLoading(true);
       setError("");
       try {
-        const response = await api.get<Task>(`/tasks/${id}`);
+        const response = await api.get<Task>(`/tasks/${id}/`);
         setTask(response.data);
       } catch (err) {
         setError(getErrorMessage(err));
@@ -35,7 +35,7 @@ export default function TaskDetailsPage() {
     setSubmitting(true);
     setError("");
     try {
-      const response = await api.put<Task>(`/tasks/${id}`, {
+      const response = await api.put<Task>(`/tasks/${id}/`, {
         ...values,
         due_date: values.due_date || null
       });
@@ -54,7 +54,7 @@ export default function TaskDetailsPage() {
 
     setSubmitting(true);
     try {
-      await api.delete(`/tasks/${id}`);
+      await api.delete(`/tasks/${id}/`);
       navigate("/");
     } catch (err) {
       setError(getErrorMessage(err));
